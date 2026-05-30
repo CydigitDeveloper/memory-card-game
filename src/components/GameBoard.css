@@ -1,0 +1,61 @@
+/* ============================================
+   GAME BOARD STYLES
+   Dynamic Grid + Entry Animations
+   ============================================ */
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 4), 1fr);
+  gap: clamp(8px, 1.5vw, 16px);
+  width: 100%;
+  max-width: 650px;
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: boardEntry 0.5s ease-out;
+}
+
+@keyframes boardEntry {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.game-board__cell {
+  animation: cellEntry 0.4s ease-out backwards;
+}
+
+@keyframes cellEntry {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .game-board {
+    padding: var(--space-md);
+    gap: clamp(6px, 2vw, 12px);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .game-board {
+    padding: var(--space-sm);
+    gap: 6px;
+  }
+}
